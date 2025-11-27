@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de AJAX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1> Resumen de AJAX</h1>
+    <p class="subtitulo">Qué es, para qué sirve y ejemplo funcionando</p>
+</header>
+
+<main class="contenedor">
+
+    <!-- RESUMEN -->
+    <section>
+        <h2>📌 ¿Qué es AJAX?</h2>
+        <p>
+            AJAX (Asynchronous JavaScript And XML) es una técnica que permite que una página web 
+            <strong>se comunique con el servidor sin recargar la página completa</strong>.  
+            Gracias a esto, las aplicaciones web pueden ser más rápidas, dinámicas e interactivas.
+        </p>
+    </section>
+
+    <!-- USOS -->
+    <section>
+        <h2>📌 Usos de AJAX</h2>
+        <ul>
+            <li>Actualizar contenido sin recargar la página.</li>
+            <li>Enviar y recibir datos desde el servidor en segundo plano.</li>
+            <li>Crear buscadores en vivo y autocompletado.</li>
+            <li>Chats y actualizaciones dinámicas.</li>
+            <li>Cargar datos de APIs de forma asincrónica.</li>
+        </ul>
+    </section>
+
+    <!-- VENTAJAS -->
+    <section>
+        <h2>📌 Ventajas de AJAX</h2>
+        <ul>
+            <li>No recarga la página completa → más rápido.</li>
+            <li>Menor consumo de datos.</li>
+            <li>Compatible con JSON, XML, texto o HTML.</li>
+            <li>Mejora la experiencia del usuario.</li>
+        </ul>
+    </section>
+
+    <!-- EJEMPLO AJAX -->
+    <section>
+        <h2>📌 Ejemplo funcional de AJAX</h2>
+
+        <button onclick="cargarMensaje()">Cargar mensaje</button>
+        <p id="resultado" class="caja-result"></p>
+
+        <h3>📄 Código JavaScript usado:</h3>
+        <pre class="codigo">
+function cargarMensaje() {
+    const xhttp = new XMLHttpRequest();
+
+    xhttp.onload = function() {
+        document.getElementById("resultado").innerHTML = this.responseText;
+    }
+
+    xhttp.open("GET", "mensaje.txt", true);
+    xhttp.send();
+}
+        </pre>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2025 Ejemplo de AJAX</p>
+</footer>
+
+<!-- JAVASCRIPT REAL -->
+<script>
+function cargarMensaje() {
+    const xhttp = new XMLHttpRequest();
+
+    xhttp.onload = function() {
+        document.getElementById("resultado").innerHTML = this.responseText;
+    }
+
+    xhttp.open("GET", "mensaje.txt", true);
+    xhttp.send();
+}
+</script>
+
+</body>
+</html>
